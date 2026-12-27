@@ -6,6 +6,10 @@ Ruochen Li, Shuang Chen, Wenke E, Farshad Arvin, Amir Atapour-Abarghouei
 
 [[Paper]](https://arxiv.org/abs/2604.03652)
 
+<p align="center">
+  <img src="assets/overview.png" width="100%" alt="Overview of MASC-Pose: SAGCN for spatial modelling and AMTM for temporal modelling">
+</p>
+
 MASC-Pose lifts a sequence of 2D poses to 3D. Each encoder layer runs a spatial-temporal attention branch in parallel with a graph branch made of two modules:
 
 - **SAGCN** (`model/modules/sagcn.py`), the Skeleton-constrained Adaptive GCN, models each frame along the skeleton and learns how much a joint relies on itself and on its neighbours.
@@ -19,6 +23,12 @@ Results reported in the paper:
 |---|---|---|---|---|---|---|---|---|
 | Human3.6M | 243 | 13.0M | 53.4G | 219M | 37.8 mm | 31.8 mm | – | – |
 | MPI-INF-3DHP | 81 | – | – | – | 15.5 mm | – | 99.1 | 88.2 |
+
+Qualitative comparison on in-the-wild videos. Yellow arrows mark inaccurate or ambiguous 2D detections, and orange arrows mark the corresponding 3D predictions.
+
+<p align="center">
+  <img src="assets/qualitative.png" width="75%" alt="Qualitative comparison with MotionAGFormer and TCPFormer on in-the-wild videos">
+</p>
 
 ## Installation
 
