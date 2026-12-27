@@ -1,0 +1,37 @@
+# MASC-Pose on Human3.6M (T = 243)
+
+# Training
+optimizer: adamw
+learning_rate: 0.0005
+weight_decay: 0.01
+lr_decay: 0.99
+batch_size: 6
+epochs: 80
+
+# Model
+n_layers: 16
+dim_in: 3
+dim_feat: 128
+dim_rep: 512
+dim_out: 3
+num_heads: 8
+mlp_ratio: 4
+drop: 0.0
+attn_drop: 0.0
+layer_scale_init: 0.00001
+num_joints: 17
+n_frames: 243
+temporal_scales: [9, 27, 81]  # window sizes of AMTM
+top_k: 2                      # neighbours k in the temporal graphs of AMTM
+num_hops: 1                   # hop number K of SAGCN
+
+# Data
+data_root: data/motion3d
+subset: H36M-243
+dt_file: h36m_sh_conf_cam_source_final.pkl
+flip: True  # horizontal flipping for training and test-time augmentation
+
+# Loss
+lambda_s: 0.5   # N-MPJPE
+lambda_v: 20.0  # velocity
+lambda_d: 0.5   # temporal consistency

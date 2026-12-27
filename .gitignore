@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+wandb/
+data/motion3d/
+data/motion3dhp/
+checkpoint/
