@@ -101,29 +101,6 @@ python main_3dhp.py --eval-only --checkpoint checkpoint/mpi_inf_3dhp/best_epoch.
 
 This prints MPJPE, PCK and AUC, and saves the predictions to `checkpoint/mpi_inf_3dhp/inference_data.mat`.
 
-## Training options
-
-- `best_epoch.pth` and `latest_epoch.pth` are saved in `checkpoint/h36m/` or `checkpoint/mpi_inf_3dhp/`. Use `--output-dir` to give each run its own folder, otherwise a new run overwrites the previous one.
-- To continue an interrupted run, add `--resume --checkpoint checkpoint/h36m/latest_epoch.pth`.
-- Add `--use-wandb` to log to Weights & Biases.
-
-### Ablations
-
-Any config value can be replaced on the command line:
-
-```bash
-python main_h36m.py --output-dir checkpoint/hops2 --override num_hops=2
-python main_h36m.py --output-dir checkpoint/scales_3_9_27 --override temporal_scales=[3,9,27]
-python main_h36m.py --output-dir checkpoint/uniform_scales --override adaptive_scales=False
-python main_h36m.py --output-dir checkpoint/no_sagcn --override use_sagcn=False
-```
-
-### Parameters and MACs
-
-```bash
-python -m scripts.compute_macs --config configs/h36m/mascpose.yaml
-```
-
 ## Citation
 
 ```bibtex
